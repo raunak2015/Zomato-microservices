@@ -1,4 +1,9 @@
-require("dotenv").config();
+const path = require("path");
+
+require("dotenv").config({
+  path: path.resolve(__dirname, "../.env"),
+  override: true
+});
 
 const express = require("express");
 const cors = require("cors");
@@ -23,7 +28,8 @@ app.use(
   "/api/auth",
   createProxyMiddleware({
     target: process.env.USER_ORDER_SERVICE_URL,
-    changeOrigin: true
+    changeOrigin: true,
+    pathRewrite: (path, req) => req.originalUrl
   })
 );
 
@@ -32,7 +38,8 @@ app.use(
   "/api/orders",
   createProxyMiddleware({
     target: process.env.USER_ORDER_SERVICE_URL,
-    changeOrigin: true
+    changeOrigin: true,
+    pathRewrite: (path, req) => req.originalUrl
   })
 );
 
@@ -41,7 +48,8 @@ app.use(
   "/api/restaurants",
   createProxyMiddleware({
     target: process.env.RESTAURANT_SERVICE_URL,
-    changeOrigin: true
+    changeOrigin: true,
+    pathRewrite: (path, req) => req.originalUrl
   })
 );
 

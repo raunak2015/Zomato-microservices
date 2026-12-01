@@ -1,32 +1,32 @@
+
 const {
-  getChannel,
-  QUEUE
+    getChannel,
+    EXCHANGE
 } = require("./connection");
 
 const publishOrderEvent = (event) => {
-  const channel = getChannel();
+    const channel = getChannel();
 
-  if (!channel) {
-    throw new Error(
-      "RabbitMQ channel is not ready"
-    );
-  }
-
-  channel.sendToQueue(
-    QUEUE,
-    Buffer.from(
-      JSON.stringify(event)
-    ),
-    {
-      persistent: true
+    if (!channel) {
+        throw new Error(
+            "RabbitMQ channel is not ready"
+        );
     }
-  );
 
-  console.log(
-    "RabbitMQ event published:",
-    event.type
-  );
+    channel.publish(
+        EXCHANGE,
+        "",
+        Buffer.from(JSON.stringify(event)),
+        {
+            persistent: true,
+            contentType: "application/json"
+        }
+    );
+
+    console.log(
+        "RabbitMQ event published:",
+        event.type
+    );
 };
 
-module.exports =
-  publishOrderEvent;
+module.exports = publishOrderEvent;
